@@ -1,7 +1,14 @@
 # IoT Data Platform on Kubernetes (Local) + Terraform (Cloud IaC Example)
 
-A simple end-to-end IoT data platform deployed on a local Kubernetes cluster using **kind**.  
-This project demonstrates microservices architecture, NoSQL storage, containerization, and Kubernetes deployment patterns.
+A small end-to-end IoT data pipeline demonstrating containerized microservices on Kubernetes with FastAPI ingestion, MongoDB storage, and a background telemetry processor.
+
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-green)
+![MongoDB](https://img.shields.io/badge/MongoDB-NoSQL-green)
+![Terraform](https://img.shields.io/badge/Terraform-IaC-purple)
+
+This project demonstrates a containerized IoT data pipeline deployed on Kubernetes, including a FastAPI ingestion service, MongoDB storage, a background telemetry processor, and a Python-based device simulator.
 
 ---
 
