@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iot-processor
+  namespace: iot-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: iot-processor
+  template:
+    metadata:
+      labels:
+        app: iot-processor
+    spec:
+      containers:
+        - name: processor
+          image: iot-processor:0.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MONGO_HOST
+              value: mongodb
+            - name: MONGO_PORT
+              value: "27017"
+            - name: MONGO_USER
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: MONGO_INITDB_ROOT_USERNAME
+            - name: MONGO_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: MONGO_DB
+              value: iot
+            - name: RAW_COLLECTION
+              value: telemetry
+            - name: OUT_COLLECTION
+              value: telemetry_processed
+            - name: POLL_SECONDS
+              value: "5"
