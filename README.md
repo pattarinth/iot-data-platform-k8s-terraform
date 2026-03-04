@@ -19,12 +19,11 @@ This project demonstrates microservices architecture, NoSQL storage, containeriz
 
 ```mermaid
 flowchart LR
-  SIM[Device Simulator (local)] -->|HTTP POST /ingest| API[FastAPI Ingestion Service (K8s)]
-  API -->|insert raw telemetry| MONGO[(MongoDB (K8s))]
-  PROC[Processor Service (K8s)] -->|read raw telemetry| MONGO
-  PROC -->|write processed telemetry| MONGO
+  SIM[Device Simulator - Local] -->|HTTP POST /ingest| API[FastAPI Ingestion Service - Kubernetes]
+  API -->|Insert raw telemetry| MONGO[(MongoDB)]
+  PROC[Processor Service - Kubernetes] -->|Read raw telemetry| MONGO
+  PROC -->|Write processed telemetry| MONGO
 ```
-
 ---
 
 ## 📦 Project Structure
